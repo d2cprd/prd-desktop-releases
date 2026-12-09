@@ -1,21 +1,15 @@
 # PRD Desktop Releases
 
-Public distribution of signed Windows x64 update packages. Application source code is maintained separately.
+Public distribution repository for signed PRD Desktop Windows x64 updates. Application source code is maintained separately.
 
-## Latest release
+## Current state
 
-[Open the latest stable release](https://github.com/d2cprd/prd-desktop-releases/releases/latest).
+The test releases v0.1.4 and v0.1.6 were removed at the repository owner request. No release assets are currently published. Repository history and tags are retained.
 
-The stable feed is https://github.com/d2cprd/prd-desktop-releases/releases/latest/download/latest.json .
+The stable feed becomes available after a new release is published:
 
-## Updates in PRD Desktop
+https://github.com/d2cprd/prd-desktop-releases/releases/latest/download/latest.json
 
-Recent builds check at startup and every 6 hours while running, with an in-app update banner. Settings > Updates also provides manual checking. Download and installation require user confirmation.
+## Update distribution
 
-A signed release can include a complete update ZIP and smaller changed-files packages for the exact baseline versions listed in the signed feed. Compatible clients select the smaller package. Older clients use the complete package. If local files do not match a partial package, the app asks before downloading the complete package.
-
-Release v0.1.6 includes a 9.86 MB changed-files package for baseline 0.1.5, alongside the 147.45 MB complete package for other supported installations. It contains changed DLLs, required versioned executables, and release metadata; unchanged runtime, Java, and manual files are omitted.
-
-The app verifies the embedded release signing key, ZIP and file hashes, Windows build, and data schema compatibility before applying updates. Each ZIP and latest.json has a SHA-256 sidecar.
-
-Private signing keys, credentials, settings, and workspace data are excluded from this repository.
+Online-update-enabled builds check from the app and require confirmation before downloading or installing. Releases can provide a complete signed update ZIP and smaller signed changed-files packages for supported baseline versions. Private signing keys, credentials, user settings, and workspace data must never be uploaded.
