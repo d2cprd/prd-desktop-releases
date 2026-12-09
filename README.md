@@ -1,9 +1,19 @@
 # PRD Desktop Releases
 
-Public distribution repository for signed Windows x64 update packages and the signed latest.json feed. Application source code is maintained separately.
+Public distribution repository for signed Windows x64 update packages. Application source code is maintained separately.
 
-The first online release is being prepared. No release assets have been published yet.
+## Current release
 
-Stable feed: https://github.com/d2cprd/prd-desktop-releases/releases/latest/download/latest.json
+[PRD Desktop v0.1.4](https://github.com/d2cprd/prd-desktop-releases/releases/tag/v0.1.4) is available. The release contains the signed complete update ZIP, signed latest.json feed, and their SHA-256 checksum files.
 
-Online-update-enabled builds verify the release signature with their embedded public key before installation. Private signing keys, user settings, credentials, and workspace data do not belong in this repository.
+## Online updates
+
+Online-update-enabled builds use Settings > Updates to check, download, and confirm installation. The default stable feed is:
+
+https://github.com/d2cprd/prd-desktop-releases/releases/latest/download/latest.json
+
+The app verifies the embedded release signing key, package hashes, Windows build, and data schema compatibility before applying an update. Download and installation require user confirmation.
+
+If your build supports only local ZIP updates, download the complete update ZIP from the release page and select it in Settings > Updates.
+
+Private signing keys, credentials, settings, and workspace data are excluded from this repository.
